@@ -13,7 +13,7 @@ export default function Navbar() {
     "Virtual CFO Services",
     "Payroll Services",
     "HR Services",
-    "Software Accounting Packages with Related Services"
+    "Software Accounting Packages" // The 9th item, shown alone, centered
   ];
 
   return (
@@ -24,7 +24,7 @@ export default function Navbar() {
             src="/images/vins.jpeg"
             alt="Vins Logo"
             style={{
-              height: 60, // Make the logo taller
+              height: 60,
               width: "auto",
               borderRadius: "10px",
               marginRight: "18px",
@@ -37,50 +37,106 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden md:flex space-x-8 items-center">
-          <Link to="/" className="hover:text-blue-400" style={{ fontSize: 30 }}>Home</Link>
+          <Link to="/" className="hover:text-blue-400" style={{ fontSize: 24 }}>Home</Link>
           <div
             className="group relative"
             onMouseEnter={() => setIsServicesOpen(true)}
             onMouseLeave={() => setIsServicesOpen(false)}
           >
-            <button className="hover:text-blue-400" style={{ fontSize: 30 }}>Services ▾</button>
+            <button className="hover:text-blue-400" style={{ fontSize: 24 }}>Services ▾</button>
             {isServicesOpen && (
               <div
-                className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-blue-900 text-white shadow-xl rounded-lg py-3 px-4 border-2 border-white z-50"
+                className="absolute right-0 top-full mt-2 bg-blue-900 text-white shadow-xl rounded-lg py-3 px-4 border-2 border-white z-50"
                 style={{
-                  minWidth: "300px",
-                  width: "320px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "12px",
-                  alignItems: "center"
+                  minWidth: "600px",
+                  width: "auto"
                 }}
               >
-                {serviceHeadings.map((heading, idx) => (
+                {/* First row: 4 items */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: "10px",
+                    justifyContent: "flex-start",
+                    marginBottom: "10px"
+                  }}
+                >
+                  {serviceHeadings.slice(0, 4).map((heading, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-blue-800 rounded shadow flex items-center justify-center text-white font-semibold uppercase text-center border border-blue-300"
+                      style={{
+                        width: "135px",
+                        minHeight: "48px",
+                        fontSize: 14,
+                        letterSpacing: ".025em"
+                      }}
+                    >
+                      {heading}
+                    </div>
+                  ))}
+                </div>
+                {/* Second row: next 4 */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: "10px",
+                    justifyContent: "flex-start",
+                    marginBottom: "10px"
+                  }}
+                >
+                  {serviceHeadings.slice(4, 8).map((heading, idx) => (
+                    <div
+                      key={4 + idx}
+                      className="bg-blue-800 rounded shadow flex items-center justify-center text-white font-semibold uppercase text-center border border-blue-300"
+                      style={{
+                        width: "135px",
+                        minHeight: "48px",
+                        fontSize: 14,
+                        letterSpacing: ".025em"
+                      }}
+                    >
+                      {heading}
+                    </div>
+                  ))}
+                </div>
+                {/* Third row: last 1 (centered using a spacer) */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: "10px",
+                    justifyContent: "center"
+                  }}
+                >
                   <div
-                    key={idx}
                     className="bg-blue-800 rounded shadow flex items-center justify-center text-white font-semibold uppercase text-center border border-blue-300"
                     style={{
-                      width: "97%",
-                      minHeight: "54px",
-                      fontSize: 20,
-                      letterSpacing: ".03em",
-                      margin: "0 auto"
+                      width: "135px",
+                      minHeight: "48px",
+                      fontSize: 14,
+                      letterSpacing: ".025em"
                     }}
                   >
-                    {heading}
+                    {serviceHeadings[8]}
                   </div>
-                ))}
+                </div>
               </div>
             )}
           </div>
-          <Link to="/about" className="hover:text-blue-400" style={{ fontSize: 30 }}>About</Link>
-          <Link to="/contact" className="hover:text-blue-400" style={{ fontSize: 30 }}>Contact</Link>
+          <Link to="/about" className="hover:text-blue-400" style={{ fontSize: 24 }}>About</Link>
+          <Link to="/contact" className="hover:text-blue-400" style={{ fontSize: 24 }}>Contact</Link>
         </div>
       </div>
     </nav>
   );
 }
+
+
+
+
 
 
 

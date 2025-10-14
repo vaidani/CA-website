@@ -9,19 +9,19 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-8 pb-3">
         {/* About Company */}
         <div className="mr-8">
-          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+          <h4 className="font-bold mb-2" style={{ fontSize: 18}}>
             About Vins Corporate Services LLP
           </h4>
-          <p style={{ fontSize: 18, lineHeight: "1.6" }}>
+          <p style={{ fontSize: 16, lineHeight: "1.6" }}>
             Established 11 Nov 2020, Hyderabad, Telangana, LLPIN: AAU-6666.<br />
           </p>
         </div>
         {/* Services */}
         <div>
-          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+          <h4 className="font-bold mb-2" style={{ fontSize: 18}}>
             Our Services
           </h4>
-          <ul style={{ fontSize: 18 }} className="space-y-1">
+          <ul style={{ fontSize: 16}} className="space-y-1">
             <li>Corporate Services</li>
             <li>Corporate Financial Services</li>
             <li>Financial Services</li>
@@ -35,18 +35,18 @@ export default function Footer() {
         </div>
         {/* Connect With Us */}
         <div className="flex flex-col items-center">
-          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 22 }}>
+          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 18 }}>
             Connect With Us
           </h4>
           <div className="flex items-center justify-center gap-3 my-2">
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaPhone size={18} color="#fff" />
+              <FaPhone size={16} color="#fff" />
             </span>
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaEnvelope size={18} color="#fff" />
+              <FaEnvelope size={16} color="#fff" />
             </span>
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaWhatsapp size={18} color="#fff" />
+              <FaWhatsapp size={16} color="#fff" />
             </span>
           </div>
           <button
@@ -59,10 +59,10 @@ export default function Footer() {
         </div>
         {/* Quick Links pure black boxes */}
         <div className="flex flex-col items-center">
-          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 22 }}>
+          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 18 }}>
             Quick Links
           </h4>
-          <ul style={{ fontSize: 18 }} className="flex flex-col space-y-2 items-center">
+          <ul style={{ fontSize: 16}} className="flex flex-col space-y-2 items-center">
             {[
               { name: "Home", route: "/" },
               { name: "Services", route: "/services" },
@@ -81,7 +81,7 @@ export default function Footer() {
                     textDecoration: "none",
                     fontFamily: "inherit",
                     cursor: "pointer",
-                    fontSize: 18
+                    fontSize: 16
                   }}
                   onClick={() => navigate(link.route)}
                 >
@@ -93,14 +93,12 @@ export default function Footer() {
         </div>
         {/* Location */}
         <div className="ml-12">
-          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+          <h4 className="font-bold mb-2" style={{ fontSize: 18 }}>
             Our Presence
           </h4>
-          <p style={{ fontSize: 18, lineHeight: "1.6" }}>
-            Flat No:203, IInd Floor, Parkavenue Apts,<br />
-            Matrixhomes Street No:1, Patrika Nagar,<br />
-            Hi Tech City, Madhapur,<br />
-            Hyderabad, 500081.<br />
+          <p style={{ fontSize: 16, lineHeight: "1.6" }}>
+            Flat No:203, IInd Floor, Parkavenue Apts,Matrixhomes Street No:1,
+             Patrika Nagar,Hi Tech City, Madhapur,Hyderabad, 500081.
           </p>
         </div>
       </div>

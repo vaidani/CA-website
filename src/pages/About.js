@@ -86,11 +86,14 @@ export default function About() {
       {/* Folded Images Section */}
       <section className="relative z-10 w-full flex flex-col items-center pt-10 pb-12">
         <div
-          className="flex flex-col items-center px-1 py-7 w-full"
+          className="flex flex-col items-center px-1 py-10"
           style={{
             background: "#21232b",
             borderRadius: "22px",
             boxShadow: "0 8px 40px #0a0c18f1",
+            maxWidth: "1050px",   
+            width: "95%" ,
+            margin: "0 auto"
           }}
         >
           <div

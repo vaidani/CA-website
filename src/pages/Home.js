@@ -305,7 +305,7 @@ export default function Home() {
           {services.map((service, i) => (
             <motion.div
               key={i}
-              className={`group ${service.color} rounded-2xl shadow-xl flex-1 px-4 py-12 border-4 border-blue-900 min-w-[180px] max-w-[220px] min-h-[240px] transition-all duration-300 ease-in-out cursor-pointer`}
+              className={`group ${service.color} rounded-2xl shadow-xl flex-1 px-4 py-5 border-4 border-blue-900 min-w-[210px] max-w-[210px] min-h-[160px] transition-all duration-300 ease-in-out cursor-pointer`}
               initial={{ y: 40, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.03 }}
@@ -315,10 +315,10 @@ export default function Home() {
                 justifyContent: "flex-start"
               }}
             >
-              <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center transition-all duration-300 group-hover:text-white group-hover:border-b-8 group-hover:border-black uppercase">
+              <h3 className="text-[15px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center transition-all duration-300 group-hover:text-white group-hover:border-b-8 group-hover:border-black uppercase">
                 {service.title}
               </h3>
-              <ul className="space-y-2 text-[18px] text-gray-700 font-bold transition-all duration-300 group-hover:text-white">
+              <ul className="space-y-2 text-[15px] text-gray-700 font-bold transition-all duration-300 group-hover:text-white">
                 {service.items.map((item, idx) => (
                   <li
                     key={idx}
@@ -391,8 +391,8 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
               >
-                <div className="text-blue-900 font-bold text-[20px] mb-1">{item.label}</div>
-                <div className="text-gray-600 text-[20px] leading-tight">{item.desc}</div>
+                <div className="text-blue-900 font-bold text-[17px] mb-1">{item.label}</div>
+                <div className="text-gray-600 text-[17px] leading-tight">{item.desc}</div>
               </motion.div>
             );
           })}

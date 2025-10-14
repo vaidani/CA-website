@@ -17,7 +17,7 @@ export default function Services() {
     <div
       className="bg-blue-900 border-2 border-white rounded-lg shadow-md p-4 max-w-md mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3"
       style={{
-        minWidth: "260px",
+        minWidth: "200px",
       }}
     >
       {headings.map((heading, i) => (
