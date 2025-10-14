@@ -19,9 +19,102 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [sliderIndex, motivationPoints.length]);
 
+  const services = [
+    {
+      title: "Corporate Services",
+      color: "bg-green-100",
+      items: [
+        "Company Incorporation",
+        "GST Audit & Compliance Review",
+        "Advisory & Compliance Support",
+        "Governance & Restructuring"
+      ]
+    },
+    {
+      title: "Corporate Financial Services",
+      color: "bg-blue-100",
+      items: [
+        "Internal Audit & Tax Audit",
+        "Forensic & Investigative Audit",
+        "Management & Operational Audit",
+        "Financial Reporting & Assurance"
+      ]
+    },
+    {
+      title: "Financial Services",
+      color: "bg-yellow-100",
+      items: [
+        "Bank & Stock Audit",
+        "Wealth & Investment Advisory",
+        "Due Diligence Audit",
+        "Digital Payments & Fintech"
+      ]
+    },
+    {
+      title: "Legal Services",
+      color: "bg-purple-100",
+      items: [
+        "Legal Documentation & Contracts",
+        "Regulatory Compliance Advisory",
+        "Litigation & Dispute Resolution",
+        "Intellectual Property Support"
+      ]
+    },
+    {
+      title: "Mergers & Acquisitions",
+      color: "bg-pink-100",
+      items: [
+        "M&A Due Diligence",
+        "Deal Structuring & Negotiation",
+        "Regulatory & Legal Compliance",
+        "Post-Merger Integration"
+      ]
+    },
+    {
+      title: "Virtual CFO Services",
+      color: "bg-indigo-100",
+      items: [
+        "Strategic Planning",
+        "Budget Analysis",
+        "Cash Flow",
+        "Report Tracking"
+      ]
+    },
+    {
+      title: "Payroll Services",
+      color: "bg-orange-100",
+      items: [
+        "Payslip Generation",
+        "Salary Disbursement",
+        "Tax Compliance",
+        "PF Support"
+      ]
+    },
+    {
+      title: "HR Services",
+      color: "bg-rose-100",
+      items: [
+        "Record Keeping",
+        "Policy Design",
+        "Leave Management",
+        "Grievance Handling"
+      ]
+    },
+    {
+      title: "Software Accounting Packages",
+      color: "bg-lime-100",
+      items: [
+        "Ready-made Packages",
+        "Customized Solutions",
+        "ERP based packages",
+        "Integration Support"
+      ]
+    }
+  ];
+
   return (
     <div>
-      {/* 1. Full-Screen Video Background Welcome */}
+      {/* 1. Video Welcome */}
       <div className="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center">
         <video
           src="/videos/ca.mp4"
@@ -33,12 +126,10 @@ export default function Home() {
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-4">
           <div className="bg-black bg-opacity-90 rounded-md px-3 py-2 border border-blue-400 shadow-md">
-            <h1 className="text-white text-[25px] font-bold text-center">
-              Vins Corporate Services LLP
-            </h1>
+            <h1 className="text-white text-[30px] font-bold text-center">Vins Corporate Services LLP</h1>
           </div>
           <div className="bg-black bg-opacity-90 rounded-md px-2.5 py-2 border border-blue-400 shadow">
-            <h2 className="text-white text-[20px] font-bold text-center">
+            <h2 className="text-white text-[30px] font-bold text-center">
               Elevate your ambitions with trusted expertise in Hyderabad, India
             </h2>
           </div>
@@ -72,8 +163,8 @@ export default function Home() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             viewport={{ once: true }}
           >
-            <h2 className="text-[25px] font-bold text-white mb-4">About Us</h2>
-            <p className="text-[14px] text-gray-100 leading-relaxed space-y-3">
+            <h2 className="text-[30px] font-bold text-white mb-4">About Us</h2>
+            <p className="text-[20px] text-gray-100 leading-relaxed space-y-3">
               Vins Corporate Services LLP delivers expert solutions in corporate compliance, advisory, and audit for modern businesses.
               Our Statutory Audit and GST Compliance Review uphold rigorous regulatory standards.
               Advisory & Compliance Support guides clients through evolving business requirements.
@@ -104,7 +195,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="flex flex-col items-center"
           >
-            <h2 className="text-[25px] font-bold text-gray-800 mb-4 text-center">Our Mission</h2>
+            <h2 className="text-[30px] font-bold text-gray-800 mb-4 text-center">Our Mission</h2>
             <img
               src="/images/caw.jpeg"
               alt="Our Mission"
@@ -117,7 +208,7 @@ export default function Home() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             viewport={{ once: true }}
           >
-            <ul className="space-y-4 text-[14px] text-gray-600">
+            <ul className="space-y-4 text-[20px] text-gray-600">
               <li className="flex items-start">
                 <span className="text-blue-600 text-lg mr-3 mt-1">♦</span>
                 <span className="leading-relaxed">
@@ -156,7 +247,7 @@ export default function Home() {
         viewport={{ once: true }}
       >
         <motion.h2
-          className="text-[25px] font-bold text-white text-center mb-8"
+          className="text-[30px] font-bold text-white text-center mb-8"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -207,98 +298,48 @@ export default function Home() {
         transition={{ duration: 0.7, ease: "easeOut" }}
         viewport={{ once: true }}
       >
-        <h2 className="text-[25px] font-bold text-gray-800 text-center mb-12">
+        <h2 className="text-[30px] font-bold text-gray-800 text-center mb-12">
           Our Services
         </h2>
-        <div className="flex flex-col md:flex-row gap-5 justify-center items-stretch max-w-7xl mx-auto">
-          {/* Corporate Services */}
-          <motion.div
-            className="bg-green-100 rounded-2xl shadow-xl flex-1 px-4 py-6 border-4 border-blue-900 min-w-[180px] max-w-[220px]"
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-          >
-            <h3 className="text-[17px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center">
-              Corporate Services
-            </h3>
-            <ul className="space-y-2 text-[13px] text-gray-700 font-bold">
-              <li>Company Incorporation</li>
-              <li>GST Audit & Compliance Review</li>
-              <li>Advisory & Compliance Support</li>
-              <li>Governance & Restructuring</li>
-            </ul>
-          </motion.div>
-          {/* Corporate Financial Services */}
-          <motion.div
-            className="bg-blue-100 rounded-2xl shadow-xl flex-1 px-4 py-6 border-4 border-blue-900 min-w-[180px] max-w-[220px]"
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
-          >
-            <h3 className="text-[17px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center">
-              Corporate Financial Services
-            </h3>
-            <ul className="space-y-2 text-[13px] text-gray-700 font-bold">
-              <li>Internal Audit & Tax Audit</li>
-              <li>Forensic & Investigative Audit</li>
-              <li>Management & Operational Audit</li>
-              <li>Financial Reporting & Assurance</li>
-            </ul>
-          </motion.div>
-          {/* Financial Services */}
-          <motion.div
-            className="bg-yellow-100 rounded-2xl shadow-xl flex-1 px-4 py-6 border-4 border-blue-900 min-w-[180px] max-w-[220px]"
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.21 }}
-          >
-            <h3 className="text-[17px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center">
-              Financial Services
-            </h3>
-            <ul className="space-y-2 text-[13px] text-gray-700 font-bold">
-              <li>Bank & Stock Audit</li>
-              <li>Wealth & Investment Advisory</li>
-              <li>Due Diligence Audit</li>
-              <li>Digital Payments & Fintech</li>
-            </ul>
-          </motion.div>
-          {/* Legal Services */}
-          <motion.div
-            className="bg-purple-100 rounded-2xl shadow-xl flex-1 px-4 py-6 border-4 border-blue-900 min-w-[180px] max-w-[220px]"
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.24 }}
-          >
-            <h3 className="text-[17px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center">
-              Legal Services
-            </h3>
-            <ul className="space-y-2 text-[13px] text-gray-700 font-bold">
-              <li>Legal Documentation & Contracts</li>
-              <li>Regulatory Compliance Advisory</li>
-              <li>Litigation & Dispute Resolution</li>
-              <li>Intellectual Property Support</li>
-            </ul>
-          </motion.div>
-          {/* Mergers & Acquisitions */}
-          <motion.div
-            className="bg-pink-100 rounded-2xl shadow-xl flex-1 px-4 py-6 border-4 border-blue-900 min-w-[180px] max-w-[220px]"
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.27 }}
-          >
-            <h3 className="text-[17px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center">
-              Mergers & Acquisitions
-            </h3>
-            <ul className="space-y-2 text-[13px] text-gray-700 font-bold">
-              <li>M&A Due Diligence</li>
-              <li>Deal Structuring & Negotiation</li>
-              <li>Regulatory & Legal Compliance</li>
-              <li>Post-Merger Integration</li>
-            </ul>
-          </motion.div>
+        <div className="flex flex-col md:flex-row gap-5 justify-center items-stretch flex-wrap max-w-7xl mx-auto">
+          {services.map((service, i) => (
+            <motion.div
+              key={i}
+              className={`group ${service.color} rounded-2xl shadow-xl flex-1 px-4 py-12 border-4 border-blue-900 min-w-[180px] max-w-[220px] min-h-[240px] transition-all duration-300 ease-in-out cursor-pointer`}
+              initial={{ y: 40, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.15 + i * 0.03 }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "flex-start"
+              }}
+            >
+              <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center transition-all duration-300 group-hover:text-white group-hover:border-b-8 group-hover:border-black uppercase">
+                {service.title}
+              </h3>
+              <ul className="space-y-2 text-[18px] text-gray-700 font-bold transition-all duration-300 group-hover:text-white">
+                {service.items.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="transition-all duration-300 group-hover:text-white"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <style jsx>{`
+                .group:hover {
+                  box-shadow: 0 6px 24px 0 #1e40af, 0 1.5px 3px 0 #000;
+                  background: linear-gradient(180deg, #2563eb 88%, #161618 100%);
+                  border-color: #161618;
+                }
+              `}</style>
+            </motion.div>
+          ))}
         </div>
       </motion.div>
-       {/* 6. Benefits of Choosing Us Section */}
+      {/* 6. Benefits of Choosing Us Section */}
       <motion.div
         className="bg-gray-900 py-16 px-6 md:px-20"
         initial={{ opacity: 0, y: 100 }}
@@ -322,8 +363,8 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div>
-              <div className="text-[14px] font-bold">Vins</div>
-              <div className="text-[14px] font-bold">Corporate</div>
+              <div className="text-[20px] font-bold">Vins</div>
+              <div className="text-[20px] font-bold">Corporate</div>
             </div>
           </motion.div>
           {[
@@ -350,8 +391,8 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
               >
-                <div className="text-blue-900 font-bold text-[14px] mb-1">{item.label}</div>
-                <div className="text-gray-600 text-[14px] leading-tight">{item.desc}</div>
+                <div className="text-blue-900 font-bold text-[20px] mb-1">{item.label}</div>
+                <div className="text-gray-600 text-[20px] leading-tight">{item.desc}</div>
               </motion.div>
             );
           })}
@@ -390,7 +431,7 @@ export default function Home() {
         viewport={{ once: true }}
       >
         <motion.h2
-          className="text-[25px] font-bold text-white text-center mb-6"
+          className="text-[30px] font-bold text-white text-center mb-6"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -404,8 +445,8 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h3 className="text-[14px] font-bold text-white mb-2">Obligation of Contribution</h3>
-            <div className="text-[14px] font-bold text-white mb-1">₹ 50.00 K</div>
+            <h3 className="text-[20px] font-bold text-white mb-2">Obligation of Contribution</h3>
+            <div className="text-[20px] font-bold text-white mb-1">₹ 50.00 K</div>
             
           </motion.div>
           <motion.div
@@ -414,8 +455,8 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-[14px] font-bold text-white mb-2">Company Establishment</h3>
-            <div className="text-[14px] font-bold text-white mb-1">11 November 2020</div>
+            <h3 className="text-[20px] font-bold text-white mb-2">Company Establishment</h3>
+            <div className="text-[20px] font-bold text-white mb-1">11 November 2020</div>
           </motion.div>
           <motion.div
             className="bg-blue-800 rounded-xl p-5 text-center shadow-lg"
@@ -423,8 +464,8 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <h3 className="text-[14px] font-bold text-white mb-2">Last Filing with ROC</h3>
-            <div className="text-[14px] font-bold text-white mb-1">31 Mar 2024</div>
+            <h3 className="text-[20px] font-bold text-white mb-2">Last Filing with ROC</h3>
+            <div className="text-[20px] font-bold text-white mb-1">31 Mar 2024</div>
           </motion.div>
         </div>
       </motion.div>
@@ -443,7 +484,7 @@ export default function Home() {
             />
           </div>
           <div className="flex-1 flex flex-col items-center md:items-start">
-            <h2 className="text-[25px] font-bold text-white mb-8 text-center md:text-left">
+            <h2 className="text-[30px] font-bold text-white mb-8 text-center md:text-left">
               Why Connect With Us
             </h2>
             <div className="flex flex-col items-center" style={{ minHeight: 60, minWidth: 240, maxWidth: 450, width: "100%" }}>
@@ -453,7 +494,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -24 }}
                 transition={{ duration: 0.5 }}
-                className="text-[22px] md:text-[22px] font-bold text-white text-center"
+                className="text-[25px] md:text-[25px] font-bold text-white text-center"
                 style={{ minHeight: 40, height: 48, display: "flex", alignItems: "center", justifyContent: "center" }}
               >
                 {motivationPoints[sliderIndex]}
@@ -471,7 +512,18 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </div>
+      </div>  
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+

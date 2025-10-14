@@ -9,49 +9,60 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-8 pb-3">
         {/* About Company */}
         <div className="mr-8">
-          <h4 className="text-base font-bold mb-2">About Vins Corporate Services LLP</h4>
-          <p className="text-xs leading-relaxed">
+          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+            About Vins Corporate Services LLP
+          </h4>
+          <p style={{ fontSize: 18, lineHeight: "1.6" }}>
             Established 11 Nov 2020, Hyderabad, Telangana, LLPIN: AAU-6666.<br />
-            
           </p>
         </div>
         {/* Services */}
         <div>
-          <h4 className="text-base font-bold mb-2">Our Services</h4>
-          <ul className="text-xs space-y-1">
+          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+            Our Services
+          </h4>
+          <ul style={{ fontSize: 18 }} className="space-y-1">
             <li>Corporate Services</li>
             <li>Corporate Financial Services</li>
             <li>Financial Services</li>
             <li>Legal Services</li>
             <li>Mergers & Acquisitions</li>
+            <li>Virtual CFO Services</li>
+            <li>Payroll Services</li>
+            <li>HR Services</li>
+            <li>Software Accounting Packages</li>
           </ul>
         </div>
         {/* Connect With Us */}
         <div className="flex flex-col items-center">
-          <h4 className="text-base font-bold mb-2 text-white text-center">Connect With Us</h4>
+          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 22 }}>
+            Connect With Us
+          </h4>
           <div className="flex items-center justify-center gap-3 my-2">
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaPhone size={15} color="#fff" />
+              <FaPhone size={18} color="#fff" />
             </span>
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaEnvelope size={15} color="#fff" />
+              <FaEnvelope size={18} color="#fff" />
             </span>
             <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-800">
-              <FaWhatsapp size={15} color="#fff" />
+              <FaWhatsapp size={18} color="#fff" />
             </span>
           </div>
           <button
             onClick={() => navigate("/contact")}
             className="mt-2 px-6 py-1.5 bg-black text-white rounded hover:bg-gray-900 font-medium"
-            style={{ fontSize: "1rem" }}
+            style={{ fontSize: 18 }}
           >
             Contact
           </button>
         </div>
         {/* Quick Links pure black boxes */}
         <div className="flex flex-col items-center">
-          <h4 className="text-base font-bold mb-2 text-white text-center">Quick Links</h4>
-          <ul className="text-xs flex flex-col space-y-2 items-center">
+          <h4 className="font-bold mb-2 text-white text-center" style={{ fontSize: 22 }}>
+            Quick Links
+          </h4>
+          <ul style={{ fontSize: 18 }} className="flex flex-col space-y-2 items-center">
             {[
               { name: "Home", route: "/" },
               { name: "Services", route: "/services" },
@@ -64,12 +75,13 @@ export default function Footer() {
                   style={{
                     background: "#000",
                     border: "none",
-                    padding: "5px 18px",
+                    padding: "7px 20px",
                     borderRadius: "8px",
                     margin: "0 0.5rem",
                     textDecoration: "none",
                     fontFamily: "inherit",
-                    cursor: "pointer"
+                    cursor: "pointer",
+                    fontSize: 18
                   }}
                   onClick={() => navigate(link.route)}
                 >
@@ -81,18 +93,19 @@ export default function Footer() {
         </div>
         {/* Location */}
         <div className="ml-12">
-          <h4 className="text-base font-bold mb-2">Our Presence </h4>
-          <p className="text-xs leading-relaxed">
+          <h4 className="font-bold mb-2" style={{ fontSize: 22 }}>
+            Our Presence
+          </h4>
+          <p style={{ fontSize: 18, lineHeight: "1.6" }}>
             Flat No:203, IInd Floor, Parkavenue Apts,<br />
             Matrixhomes Street No:1, Patrika Nagar,<br />
             Hi Tech City, Madhapur,<br />
             Hyderabad, 500081.<br />
-            
           </p>
         </div>
       </div>
       <div className="bg-black py-4">
-        <p className="text-xs text-center text-white-200">
+        <p style={{ fontSize: 18 }} className="text-center text-white-200">
           © 2025 Vins Corporate Services LLP. All Rights Reserved.
         </p>
       </div>
