@@ -1,7 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Swiper styles */
 @import "swiper/swiper-bundle.css";
+
+/* Example: custom mobile styles for .custom-class
+@media (max-width: 700px) {
+  .custom-class {
+    font-size: 15px;
+    padding: 16px;
+  }
+}
+*/
+
 

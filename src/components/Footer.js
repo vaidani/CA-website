@@ -6,10 +6,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-blue-900 text-white pt-4 pb-0 relative z-20">
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-5 gap-8 pb-3">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 md:gap-7 pb-3">
         {/* About Company */}
         <div className="mr-8">
-          <h4 className="font-bold mb-2" style={{ fontSize: 18}}>
+          <h4 className="font-bold mb-2 text-base md:text-lg">
             About Vins Corporate Services LLP
           </h4>
           <p style={{ fontSize: 16, lineHeight: "1.6" }}>
@@ -18,10 +18,10 @@ export default function Footer() {
         </div>
         {/* Services */}
         <div>
-          <h4 className="font-bold mb-2" style={{ fontSize: 18}}>
+          <h4 className="font-bold mb-2 text-base md:text-lg">
             Our Services
           </h4>
-          <ul style={{ fontSize: 16}} className="space-y-1">
+          <ul className="text-sm md:text-base space-y-1">
             <li>Corporate Services</li>
             <li>Corporate Financial Services</li>
             <li>Financial Services</li>

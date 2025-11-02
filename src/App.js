@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import ServiceDetail from "./pages/ServiceDetail"; // Add import for detail page
+import ServiceDetail from "./pages/ServiceDetail"; // <-- ADD THIS LINE
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 

@@ -85,7 +85,6 @@ function WhyChooseUs() {
     <div className="py-16 flex flex-col items-center px-4 bg-white">
       <h2 className="text-4xl font-extrabold mb-12 text-center">Why Choose Us</h2>
       <div className="flex justify-center items-center gap-12 flex-wrap relative min-h-[500px]">
-        {/* Connecting lines */}
         <svg width="420" height="420" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none">
           {(() => {
             const r = 140;
@@ -101,7 +100,6 @@ function WhyChooseUs() {
           })()}
         </svg>
 
-        {/* Left boxes */}
         <motion.div className="flex flex-col gap-6 z-10" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={variants}>
           {motiveBoxesLeft.map((box, idx) => (
             <motion.div
@@ -117,7 +115,6 @@ function WhyChooseUs() {
           ))}
         </motion.div>
 
-        {/* Circular icons */}
         <div className="relative w-[420px] h-[420px] z-10">
           {benefits.map((item, idx) => {
             const r = 140;
@@ -144,7 +141,6 @@ function WhyChooseUs() {
           })}
         </div>
 
-        {/* Right boxes */}
         <motion.div className="flex flex-col gap-6 z-10" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={variants}>
           {motiveBoxesRight.map((box, idx) => (
             <motion.div
@@ -175,6 +171,14 @@ export default function Home() {
   ];
 
   const [sliderIndex, setSliderIndex] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   useEffect(() => {
     const timer = setTimeout(() => setSliderIndex((i) => (i + 1) % motivationPoints.length), 2500);
     return () => clearTimeout(timer);
@@ -182,8 +186,11 @@ export default function Home() {
 
   return (
     <div>
-      {/* Welcome Video */}
-      <div className="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center">
+      {/* 1. Welcome Video Section (Responsive Height) */}
+      <div
+        className="relative w-full overflow-hidden flex flex-col items-center justify-center"
+        style={{ height: windowWidth < 700 ? "50vh" : "100vh" }}
+      >
         <video src="/videos/pujitha.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover absolute inset-0" />
         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-4">
           <h1 className="text-white text-[35px] font-bold text-center">Vins Corporate Services LLP</h1>
@@ -193,13 +200,13 @@ export default function Home() {
         </div>
       </div>
 
-      {/* About Us */}
+      {/* 2. About Us Section (Responsive Grid & Font) */}
       <motion.div className="bg-gray-800 py-8 px-6 md:px-20" initial={{ opacity: 0, y: 100 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
           <img src="/images/6.jpeg" alt="About Us" className="rounded-2xl w-full object-cover shadow-lg" />
           <div>
-            <h2 className="text-[30px] font-bold text-white mb-4">About Us</h2>
-            <p className="text-[20px] text-gray-100 leading-relaxed">
+            <h2 className="text-xl md:text-[30px] font-bold text-white mb-4">About Us</h2>
+            <p className="text-base md:text-[20px] text-gray-100 leading-relaxed">
               Vins Corporate Services LLP delivers expert solutions in corporate compliance, advisory, and audit for modern businesses.
               Our Statutory Audit and GST Compliance Review uphold rigorous regulatory standards.
               Advisory & Compliance Support guides clients through evolving business requirements.
@@ -213,71 +220,70 @@ export default function Home() {
           </div>
         </div>
       </motion.div>
-     {/* 4. Strategic Solutions for Success Section */}
-<motion.div
-  className="py-12 px-6 md:px-20"
-  initial={{ opacity: 0, y: 100 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
-  viewport={{ once: true }}
-  style={{ backgroundColor: "#141414" }}  // Eclipse dark background
->
-  <motion.h2
-    className="text-[30px] font-bold text-white text-center mb-8"
-    initial={{ opacity: 0, y: 50 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6 }}
-  >
-    Strategic Solutions for Success
-  </motion.h2>
-  <motion.div
-    className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    variants={{
-      hidden: {},
-      visible: { transition: { staggerChildren: 0.2 } }
-    }}
-  >
-    {[
-      { label: "Smart Solutions", img: "/images/about2.jpeg" },
-      { label: "Financial Clarity", img: "/images/about3.jpeg" },
-      { label: "Risk Management", img: "/images/about4.jpeg" },
-      { label: "Growth Support", img: "/images/about5.jpeg" }
-    ].map((point, index) => (
+
+      {/* 3. Strategic Solutions Section (Responsive Grid & Image) */}
       <motion.div
-        key={index}
-        className="bg-blue-50 rounded-2xl shadow-xl flex-1 px-6 py-8 border-4 border-blue-900"
-        initial={{ opacity: 0, y: 40 }}
+        className="py-12 px-6 md:px-20"
+        initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true }}
+        style={{ backgroundColor: "#141414" }}
       >
-        <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2">
-          {point.label}
-        </h3>
-        <img
-          src={point.img}
-          alt={point.label}
-          className="mt-3 rounded-lg shadow w-60 h-60 object-cover"
-        />
+        <motion.h2
+          className="text-[30px] font-bold text-white text-center mb-8"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Strategic Solutions for Success
+        </motion.h2>
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.2 } }
+          }}
+        >
+          {[
+            { label: "Smart Solutions", img: "/images/about2.jpeg" },
+            { label: "Financial Clarity", img: "/images/about3.jpeg" },
+            { label: "Risk Management", img: "/images/about4.jpeg" },
+            { label: "Growth Support", img: "/images/about5.jpeg" }
+          ].map((point, index) => (
+            <motion.div
+              key={index}
+              className="bg-blue-50 rounded-2xl shadow-xl flex-1 px-6 py-8 border-4 border-blue-900"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2">
+                {point.label}
+              </h3>
+              <img
+                src={point.img}
+                alt={point.label}
+                className="mt-3 rounded-lg shadow w-full sm:w-60 h-36 sm:h-60 object-cover"
+              />
+            </motion.div>
+          ))}
+        </motion.div>
       </motion.div>
-    ))}
-  </motion.div>
-</motion.div>
 
-
-      {/* Why Choose Us */}
+      {/* 4. Why Choose Us */}
       <WhyChooseUs />
-      
 
-      {/* Why Connect With Us */}
-      <div className="bg-gray-800 py-12 px-6 md:px-24 flex items-center justify-center gap-12">
-        <div className="flex-1 flex justify-center">
-          <video src="/videos/v2.mp4" autoPlay loop muted playsInline className="w-full max-w-[480px] h-[460px] rounded-2xl shadow-lg object-cover" />
+      {/* 5. Why Connect With Us Section (Responsive Layout & Font) */}
+      <div className="bg-gray-800 py-8 px-3 md:px-24 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+        <div className="w-full md:w-1/2 flex justify-center">
+          <video src="/videos/v2.mp4" autoPlay loop muted playsInline className="w-full max-w-[320px] md:max-w-[480px] h-[180px] md:h-[460px] rounded-2xl shadow-lg object-cover" />
         </div>
-        <div className="flex-1 flex flex-col items-center md:items-start space-y-6">
-          <h2 className="text-[30px] font-bold text-white mb-4 text-center md:text-left">Why Connect With Us</h2>
+        <div className="w-full md:w-1/2 flex flex-col items-center md:items-start space-y-6">
+          <h2 className="text-lg md:text-[30px] font-bold text-white mb-4 text-center md:text-left">Why Connect With Us</h2>
           <div className="flex flex-col items-center" style={{ minHeight: 60, minWidth: 240, maxWidth: 450, width: "100%" }}>
             <motion.div
               key={sliderIndex}
@@ -285,7 +291,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -24 }}
               transition={{ duration: 0.5 }}
-              className="text-[25px] md:text-[25px] font-bold text-white text-center"
+              className="text-base md:text-[25px] font-bold text-white text-center"
               style={{ minHeight: 40, height: 48, display: "flex", alignItems: "center", justifyContent: "center" }}
             >
               {motivationPoints[sliderIndex]}
@@ -301,3 +307,4 @@ export default function Home() {
     </div>
   );
 }
+

@@ -57,7 +57,8 @@ export default function About() {
           key={heroIndex}
           src={heroImages[heroIndex]}
           alt=""
-          className="w-full h-screen object-cover transition-all duration-700 ease-in-out"
+          className="w-full object-cover transition-all duration-700 ease-in-out"
+          style={{ height: window.innerWidth < 700 ? '50vh' : '100vh' }}
           draggable={false}
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 pointer-events-none">
@@ -91,8 +92,8 @@ export default function About() {
             background: "#21232b",
             borderRadius: "22px",
             boxShadow: "0 8px 40px #0a0c18f1",
-            maxWidth: "1050px",   
-            width: "95%" ,
+            maxWidth: "1050px",
+            width: "95%",
             margin: "0 auto"
           }}
         >
@@ -106,13 +107,14 @@ export default function About() {
           >
             <div
               style={{
-                width: `${TOTAL_WIDTH}px`,
+                width: window.innerWidth < 700 ? "98vw" : `${TOTAL_WIDTH}px`,
                 height: `${CARD_HEIGHT}px`,
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
                 position: "relative",
                 gap: "0px",
+                overflowX: "auto"
               }}
             >
               {deckImages.map((img, i) => {
@@ -204,16 +206,17 @@ export default function About() {
       {/* CONNECT WITH US BOX */}
       <div
         style={{
-          width: '75%',
+          width: window.innerWidth < 700 ? '98vw' : '75%',
           display: 'flex',
+          flexDirection: window.innerWidth < 700 ? 'column' : 'row',
           justifyContent: 'center',
           alignItems: 'center',
           margin: '0 auto',
-          padding: '50px 8px 50px 8px',
-          background: 'rgba(4, 11, 30, 0.86)', // visible overlay background!
+          padding: window.innerWidth < 700 ? '18px 4px 18px 4px' : '50px 8px 50px 8px',
+          background: 'rgba(4, 11, 30, 0.86)',
           position: 'relative',
           zIndex: 2,
-          marginBottom: '80px'
+          marginBottom: window.innerWidth < 700 ? '40px' : '80px'
         }}
       >
         <div
@@ -232,7 +235,7 @@ export default function About() {
         >
           <div style={{ fontSize: 32, fontWeight: 700, marginBottom: 12, color:'#151943' }}>Connect with us</div>
           <div style={{ fontSize: 20, color: 'rgba(240, 250, 245, 1)', marginBottom: 34 }}>
-                    Feel free to reach out to us.We would be more than happy to host you at our offices
+            Feel free to reach out to us. We would be more than happy to host you at our offices.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 19, flexWrap: 'wrap', marginBottom: 5 }}>
             {/* Phone Icon */}

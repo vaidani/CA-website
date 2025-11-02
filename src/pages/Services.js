@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 // Service data
@@ -116,12 +116,11 @@ const servicePoints = {
   ],
 };
 
-// Caret: very small ▼ (closed) / ▲ (open)
 const Caret = ({ open }) => (
   <span
     style={{
       marginLeft: 6,
-      fontSize: "0.68em",
+      fontSize: "0.55em",
       color: "#fff",
       userSelect: "none",
       fontWeight: "bold",
@@ -141,7 +140,8 @@ function ServicesAccordion() {
       {services.map((svc, idx) => (
         <div key={svc.heading} style={{ width: "100%" }}>
           <button
-            onClick={() => setOpen(open === idx ? null : idx)}
+            onMouseEnter={() => setOpen(idx)}
+            onMouseLeave={() => setOpen(null)}
             style={{
               display: "flex",
               alignItems: "center",
@@ -165,7 +165,7 @@ function ServicesAccordion() {
               style={{
                 marginTop: 8,
                 marginLeft: 25,
-                color: "#2563eb", // Changed from white to blue
+                color: "#2563eb",
                 fontSize: "1.05rem",
                 fontWeight: 400,
                 lineHeight: "1.6",
@@ -257,7 +257,20 @@ function renderCard(svc, idx, pos) {
   );
 }
 
+function useIsMobile(threshold = 700) {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < threshold : false
+  );
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < threshold);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [threshold]);
+  return isMobile;
+}
+
 export default function Services() {
+  const isMobile = useIsMobile(700);
   const rows = [];
   for (let i = 0; i < services.length; i += 3) {
     rows.push(services.slice(i, i + 3));
@@ -301,24 +314,32 @@ export default function Services() {
         <div
           style={{
             display: "flex",
+            flexDirection: isMobile ? "column" : "row",
             alignItems: "flex-start",
             justifyContent: "center",
-            gap: "44px",
+            gap: isMobile ? "20px" : "44px",
             width: "100%",
-            maxWidth: "980px",
-            minHeight: 240,
+            maxWidth: isMobile ? "98vw" : "980px",
+            minHeight: isMobile ? "auto" : 240,
             marginBottom: "16px",
           }}
         >
-          <div style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ flex: 1, display: "flex", justifyContent: isMobile ? "center" : "flex-end" }}>
             <ServicesAccordion />
           </div>
-          <div style={{ flex: 1, display: "flex", justifyContent: "flex-start", marginTop: "45px" }}>
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              justifyContent: isMobile ? "center" : "flex-start",
+              marginTop: isMobile ? "0" : "45px",
+            }}
+          >
             <img
               src="/images/services.png"
               alt="Services"
               style={{
-                width: 540,
+                width: isMobile ? "90vw" : 540,
                 maxWidth: "100%",
                 borderRadius: 20,
                 boxShadow: "0 6px 28px #2a134488",
@@ -328,6 +349,7 @@ export default function Services() {
           </div>
         </div>
       </div>
+
       <div className="min-h-screen flex flex-col items-center py-8 px-2">
         <h2 className="text-3xl font-extrabold text-white mb-6">
           How Vins Corporate Services Help You?
@@ -347,6 +369,9 @@ export default function Services() {
     </div>
   );
 }
+
+
+
 
 
 

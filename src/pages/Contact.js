@@ -1,8 +1,13 @@
+import React from "react";
+
 export default function Contact() {
   return (
     <div className="w-full flex flex-col">
       {/* Image with overlay and caption at top */}
-      <div className="w-full relative" style={{ height: "75vh" }}>
+      <div
+        className="w-full relative"
+        style={{ height: window.innerWidth < 700 ? "38vh" : "75vh" }}
+      >
         <img
           src="/images/5.jpeg"
           alt="Contact"
@@ -12,25 +17,31 @@ export default function Contact() {
         />
         <div className="absolute inset-0 bg-gray-900 bg-opacity-35" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <h2
-            className="text-white font-bold drop-shadow-lg text-center mb-6"
-            style={{ fontSize: 30 }}
-          >
+          <h2 className="text-white font-bold drop-shadow-lg text-center mb-6 text-xl md:text-2xl">
             Contact Us
           </h2>
-          <p
-            className="text-white font-semibold text-center drop-shadow px-4"
-            style={{ fontSize: 30 }}
-          >
+          <p className="text-white font-semibold text-center drop-shadow px-4 text-lg md:text-2xl">
             We Would Be Happy To Meet You And Learn All About Your Business
           </p>
         </div>
       </div>
 
       {/* FLEX ROW: Image left, contact box right with same height and side curve */}
-      <div className="w-full flex justify-center items-center mt-12 mb-12 gap-4 max-w-5xl mx-auto">
+      <div
+        className="w-full flex justify-center items-center mt-12 mb-12 gap-4 max-w-5xl mx-auto"
+        style={{
+          flexDirection: window.innerWidth < 700 ? "column" : "row",
+        }}
+      >
         {/* Image on left */}
-        <div className="flex-shrink-0 w-1/2 h-[438px] overflow-hidden rounded-[55px] shadow-lg">
+        <div
+          className="flex-shrink-0 overflow-hidden rounded-[55px] shadow-lg"
+          style={{
+            width: window.innerWidth < 700 ? "90vw" : "50%",
+            height: window.innerWidth < 700 ? "260px" : "438px",
+            marginBottom: window.innerWidth < 700 ? "20px" : "0",
+          }}
+        >
           <img
             src="/images/z.jpeg"
             alt="Contact Visual"
@@ -40,22 +51,22 @@ export default function Contact() {
         </div>
 
         {/* Contact box on right with side curve shape */}
-        <div className="w-1/2 flex flex-col items-center justify-center bg-black bg-opacity-95 rounded-[60px] shadow-2xl border-2 border-white py-8 px-8 z-20">
-          <h2
-            className="text-white font-bold mb-4 text-center"
-            style={{ fontSize: 20 }}
-          >
+        <div
+          className="flex flex-col items-center justify-center bg-black bg-opacity-95 rounded-[60px] shadow-2xl border-2 border-white py-8 px-8 z-20"
+          style={{
+            width: window.innerWidth < 700 ? "95vw" : "50%",
+            margin: "0 auto",
+          }}
+        >
+          <h2 className="text-white font-bold mb-4 text-center text-lg md:text-xl">
             Let's Meet
           </h2>
           <div className="flex items-center justify-center mb-4 gap-3">
-            <span className="text-white font-bold" style={{ fontSize: 20 }}>
+            <span className="text-white font-bold text-lg md:text-xl">
               Vins Corporate Services LLP
             </span>
           </div>
-          <div
-            className="space-y-3 text-white text-center font-semibold mb-6"
-            style={{ fontSize: 20 }}
-          >
+          <div className="space-y-3 text-white text-center font-semibold mb-6 text-base md:text-lg">
             <div className="flex items-center justify-center gap-2">
               <span>
                 <svg
@@ -86,7 +97,6 @@ export default function Contact() {
               <span>9177778000</span>
             </div>
             <div className="flex items-center justify-center gap-2">
-              {/* WhatsApp Green Icon */}
               <span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -129,16 +139,13 @@ export default function Contact() {
               <span>vinscsinfo@gmail.com</span>
             </div>
           </div>
+
           {/* Connect With Us Row with larger circular icons */}
           <div className="flex flex-col items-center mt-8">
-            <span
-              className="text-white font-semibold mb-3 tracking-wider"
-              style={{ fontSize: 20 }}
-            >
+            <span className="text-white font-semibold mb-3 tracking-wider text-lg md:text-xl">
               Connect With Us
             </span>
             <div className="flex gap-4">
-              {/* WhatsApp */}
               <span className="inline-flex items-center justify-center rounded-full bg-green-500 w-8 h-8">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -154,7 +161,7 @@ export default function Contact() {
                   </g>
                 </svg>
               </span>
-              {/* Phone */}
+
               <span className="inline-flex items-center justify-center rounded-full bg-white w-8 h-8">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -166,7 +173,7 @@ export default function Contact() {
                   <path d="M6.62 10.79a15.093 15.093 0 006.59 6.59l2.2-2.2a1.006 1.006 0 011.11-.21c1.21.49 2.53.76 3.88.76.55 0 1 .45 1 1v3c0 .55-.45 1-1 1C10.07 21 3 13.93 3 5c0-.55.45-1 1-1h3c.55 0 1 .45 1 1 0 1.35.26 2.67.76 3.88.17.46.05 1-.35 1.29l-2.2 2.2z" />
                 </svg>
               </span>
-              {/* Gmail */}
+
               <span className="inline-flex items-center justify-center rounded-full bg-white w-8 h-8">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -180,7 +187,7 @@ export default function Contact() {
                   />
                 </svg>
               </span>
-              {/* Contact circle icon */}
+
               <span className="inline-flex items-center justify-center rounded-full bg-white w-8 h-8">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
