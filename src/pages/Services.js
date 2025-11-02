@@ -114,7 +114,7 @@ const servicePoints = {
     "Integration Services",
     "Support & Training",
   ],
-};
+}; // ✅ FIXED: this should end with }, not ];
 
 const Caret = ({ open }) => (
   <span
@@ -140,8 +140,7 @@ function ServicesAccordion() {
       {services.map((svc, idx) => (
         <div key={svc.heading} style={{ width: "100%" }}>
           <button
-            onMouseEnter={() => setOpen(idx)}
-            onMouseLeave={() => setOpen(null)}
+            onClick={() => setOpen(open === idx ? null : idx)}
             style={{
               display: "flex",
               alignItems: "center",
@@ -227,7 +226,7 @@ function renderCard(svc, idx, pos) {
         {svc.heading}
       </div>
       <div className="w-full text-center flex-1 flex flex-col justify-center items-center mb-4">
-        <p className="text-gray-800 group-hover:text-white text-[20px] font-medium transition-colors duration-200">
+        <p className="text-gray-800 group-hover:text-white text-[17px] font-medium transition-colors duration-200">
           {svc.paragraph}
         </p>
       </div>
@@ -369,7 +368,6 @@ export default function Services() {
     </div>
   );
 }
-
 
 
 

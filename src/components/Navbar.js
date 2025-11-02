@@ -9,7 +9,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-20 relative">
         <Link to="/" className="flex items-center h-20">
           <img
-            src="/images/vins.jpeg"
+            src="/images/vins.jpeg"  // absolute path from public folder root
             alt="Vins Logo"
             style={{
               height: 60,
@@ -38,50 +38,13 @@ export default function Navbar() {
         </button>
         {menuOpen && (
           <div className="absolute right-3 top-16 bg-gray-900 shadow-lg rounded flex flex-col p-3 w-48 border md:hidden">
-            <Link to="/" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>Home</Link>
-            <Link to="/services" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>Services</Link>
-            <Link to="/about" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>About</Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)} className="hover:text-blue-400" style={{ fontSize: 20 }}>Contact</Link>
+             <Link to="/" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>Home</Link>
+             <Link to="/services" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>Services</Link>
+             <Link to="/about" onClick={() => setMenuOpen(false)} className="hover:text-blue-400 mb-2" style={{ fontSize: 20 }}>About</Link>
+             <Link to="/contact" onClick={() => setMenuOpen(false)} className="hover:text-blue-400" style={{ fontSize: 20 }}>Contact</Link>
           </div>
         )}
       </div>
     </nav>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
