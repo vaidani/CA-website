@@ -1,6 +1,169 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
+function WhyChooseUs() {
+  const benefits = [
+    {
+      label: "Reliable",
+      angle: 270,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M5 13l4 4c1 1 3 1 4 0l7-7" />
+          <path d="M9 13c-1-1-1-3 0-4l7-7c1-1 3-1 4 0s1 3 0 4l-7 7c-1 1-3 1-4 0z" />
+        </svg>
+      ),
+    },
+    {
+      label: "Proficiency",
+      angle: 330,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M3 7l9-4 9 4-9 4-9-4z" />
+          <path d="M21 10v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-6" />
+          <path d="M17 21v-6M7 21v-6" />
+        </svg>
+      ),
+    },
+    {
+      label: "Accuracy",
+      angle: 30,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+      ),
+    },
+    {
+      label: "Trust",
+      angle: 90,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      ),
+    },
+    {
+      label: "Insights",
+      angle: 150,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M4 18V8M9 18V5M15 18v-3M20 18V9" />
+        </svg>
+      ),
+    },
+    {
+      label: "Knowledge",
+      angle: 210,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
+          <path d="M3 4a1 1 0 00-1 1v14a1 1 0 001 1h18a1 1 0 001-1V5a1 1 0 00-1-1H3z" />
+          <path d="M3 5h18M3 19h18" />
+          <path d="M12 5v14" />
+        </svg>
+      ),
+    },
+  ];
+
+  const motiveBoxesLeft = [
+    { title: "Client Commitment", content: "Dedicated support and personal service for every client relationship." },
+    { title: "Regulatory Excellence", content: "Expert compliance, governance, and assurance across all sectors." },
+  ];
+
+  const motiveBoxesRight = [
+    { title: "Growth Facilitation", content: "Audit, planning, and strategic guidance for confident business growth." },
+    { title: "Continuous Support", content: "Providing responsive support and expert advice whenever you need." },
+  ];
+
+  const variants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
+  };
+
+  return (
+    <div className="py-16 flex flex-col items-center px-4 bg-white">
+      <h2 className="text-4xl font-extrabold mb-12 text-center">Why Choose Us</h2>
+      <div className="flex justify-center items-center gap-12 flex-wrap relative min-h-[500px]">
+        {/* Connecting lines */}
+        <svg width="420" height="420" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none">
+          {(() => {
+            const r = 140;
+            const center = { x: 210, y: 210 };
+            const points = [270, 330, 30, 90, 150, 210].map((angle) => {
+              const rad = (angle * Math.PI) / 180;
+              return { x: center.x + r * Math.cos(rad), y: center.y + r * Math.sin(rad) };
+            });
+            return points.map((start, i) => {
+              const end = points[(i + 1) % points.length];
+              return <line key={i} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#222" strokeWidth="5" />;
+            });
+          })()}
+        </svg>
+
+        {/* Left boxes */}
+        <motion.div className="flex flex-col gap-6 z-10" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={variants}>
+          {motiveBoxesLeft.map((box, idx) => (
+            <motion.div
+              key={box.title}
+              className="bg-gray-900 text-white rounded-lg p-6 shadow-lg w-64 cursor-pointer relative overflow-hidden"
+              variants={variants}
+              transition={{ delay: idx * 0.25 }}
+              whileHover={{ backgroundColor: "#7c3aed", transition: { type: "tween", duration: 1 } }}
+            >
+              <h3 className="font-extrabold mb-3">{box.title}</h3>
+              <p className="font-semibold">{box.content}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Circular icons */}
+        <div className="relative w-[420px] h-[420px] z-10">
+          {benefits.map((item, idx) => {
+            const r = 140;
+            const center = { x: 210, y: 210 };
+            const rad = (item.angle * Math.PI) / 180;
+            const x = center.x + r * Math.cos(rad) - 54;
+            const y = center.y + r * Math.sin(rad) - 54;
+            return (
+              <motion.div
+                key={item.label}
+                className="absolute rounded-full w-[108px] h-[108px] flex flex-col items-center justify-center border-4 border-black cursor-pointer bg-[#1a1a22]"
+                style={{ left: x, top: y }}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={variants}
+                transition={{ delay: idx * 0.25 }}
+                whileHover={{ backgroundColor: "#7c3aed", transition: { type: "tween", duration: 1 } }}
+              >
+                <div className="mb-1">{item.icon}</div>
+                <div className="text-base font-bold text-center text-white">{item.label}</div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Right boxes */}
+        <motion.div className="flex flex-col gap-6 z-10" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={variants}>
+          {motiveBoxesRight.map((box, idx) => (
+            <motion.div
+              key={box.title}
+              className="bg-gray-900 text-white rounded-lg p-6 shadow-lg w-64 cursor-pointer relative overflow-hidden"
+              variants={variants}
+              transition={{ delay: idx * 0.25 }}
+              whileHover={{ backgroundColor: "#7c3aed", transition: { type: "tween", duration: 1 } }}
+            >
+              <h3 className="font-extrabold mb-3">{box.title}</h3>
+              <p className="font-semibold">{box.content}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const motivationPoints = [
     "Trust. Expertise. Results.",
@@ -8,163 +171,35 @@ export default function Home() {
     "Fast support, transparent advice.",
     "Excellence in every detail.",
     "Building partnerships, not just transactions.",
-    "Your business growth is our mission."
+    "Your business growth is our mission.",
   ];
-  const [sliderIndex, setSliderIndex] = useState(0);
 
+  const [sliderIndex, setSliderIndex] = useState(0);
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setSliderIndex(i => (i + 1) % motivationPoints.length);
-    }, 2500);
+    const timer = setTimeout(() => setSliderIndex((i) => (i + 1) % motivationPoints.length), 2500);
     return () => clearTimeout(timer);
   }, [sliderIndex, motivationPoints.length]);
 
-  const services = [
-    {
-      title: "Corporate Services",
-      color: "bg-green-100",
-      items: [
-        "Company Incorporation",
-        "GST Audit & Compliance Review",
-        "Advisory & Compliance Support",
-        "Governance & Restructuring"
-      ]
-    },
-    {
-      title: "Corporate Financial Services",
-      color: "bg-blue-100",
-      items: [
-        "Internal Audit & Tax Audit",
-        "Forensic & Investigative Audit",
-        "Management & Operational Audit",
-        "Financial Reporting & Assurance"
-      ]
-    },
-    {
-      title: "Financial Services",
-      color: "bg-yellow-100",
-      items: [
-        "Bank & Stock Audit",
-        "Wealth & Investment Advisory",
-        "Due Diligence Audit",
-        "Digital Payments & Fintech"
-      ]
-    },
-    {
-      title: "Legal Services",
-      color: "bg-purple-100",
-      items: [
-        "Legal Documentation & Contracts",
-        "Regulatory Compliance Advisory",
-        "Litigation & Dispute Resolution",
-        "Intellectual Property Support"
-      ]
-    },
-    {
-      title: "Mergers & Acquisitions",
-      color: "bg-pink-100",
-      items: [
-        "M&A Due Diligence",
-        "Deal Structuring & Negotiation",
-        "Regulatory & Legal Compliance",
-        "Post-Merger Integration"
-      ]
-    },
-    {
-      title: "Virtual CFO Services",
-      color: "bg-indigo-100",
-      items: [
-        "Strategic Planning",
-        "Budget Analysis",
-        "Cash Flow",
-        "Report Tracking"
-      ]
-    },
-    {
-      title: "Payroll Services",
-      color: "bg-orange-100",
-      items: [
-        "Payslip Generation",
-        "Salary Disbursement",
-        "Tax Compliance",
-        "PF Support"
-      ]
-    },
-    {
-      title: "HR Services",
-      color: "bg-rose-100",
-      items: [
-        "Record Keeping",
-        "Policy Design",
-        "Leave Management",
-        "Grievance Handling"
-      ]
-    },
-    {
-      title: "Software Accounting Packages",
-      color: "bg-lime-100",
-      items: [
-        "Ready-made Packages",
-        "Customized Solutions",
-        "ERP based packages",
-        "Integration Support"
-      ]
-    }
-  ];
-
   return (
     <div>
-      {/* 1. Video Welcome */}
+      {/* Welcome Video */}
       <div className="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center">
-        <video
-          src="/videos/ca.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover absolute inset-0"
-        />
+        <video src="/videos/pujitha.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover absolute inset-0" />
         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-4">
-          <div className="bg-black bg-opacity-90 rounded-md px-3 py-2 border border-blue-400 shadow-md">
-            <h1 className="text-white text-[30px] font-bold text-center">Vins Corporate Services LLP</h1>
-          </div>
-          <div className="bg-black bg-opacity-90 rounded-md px-2.5 py-2 border border-blue-400 shadow">
-            <h2 className="text-white text-[30px] font-bold text-center">
-              Elevate your ambitions with trusted expertise in Hyderabad, India
-            </h2>
-          </div>
+          <h1 className="text-white text-[35px] font-bold text-center">Vins Corporate Services LLP</h1>
+          <h2 className="text-white text-[35px] font-bold text-center">
+            Elevate your ambitions with trusted expertise in Hyderabad, India
+          </h2>
         </div>
       </div>
 
-      {/* 2. About Us Section */}
-      <motion.div
-        className="bg-gray-800 py-8 px-6 md:px-20"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
+      {/* About Us */}
+      <motion.div className="bg-gray-800 py-8 px-6 md:px-20" initial={{ opacity: 0, y: 100 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
         <div className="grid md:grid-cols-2 gap-10 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -120 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            viewport={{ once: true }}
-          >
-            <img
-              src="/images/5.jpeg"
-              alt="About Us"
-              className="rounded-2xl w-full object-cover shadow-lg"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 120 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            viewport={{ once: true }}
-          >
+          <img src="/images/6.jpeg" alt="About Us" className="rounded-2xl w-full object-cover shadow-lg" />
+          <div>
             <h2 className="text-[30px] font-bold text-white mb-4">About Us</h2>
-            <p className="text-[20px] text-gray-100 leading-relaxed space-y-3">
+            <p className="text-[20px] text-gray-100 leading-relaxed">
               Vins Corporate Services LLP delivers expert solutions in corporate compliance, advisory, and audit for modern businesses.
               Our Statutory Audit and GST Compliance Review uphold rigorous regulatory standards.
               Advisory & Compliance Support guides clients through evolving business requirements.
@@ -175,355 +210,94 @@ export default function Home() {
               Bank & Stock Audits offer specialized assurance for financial operations.
               Wealth Advisory, Due Diligence, and Fintech services drive growth and innovation.
             </p>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* 3. Our Mission */}
-      <motion.div
-        className="bg-gray-200 py-8 px-6 md:px-20"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        <div className="grid md:grid-cols-2 gap-4 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -120 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center"
-          >
-            <h2 className="text-[30px] font-bold text-gray-800 mb-4 text-center">Our Mission</h2>
-            <img
-              src="/images/caw.jpeg"
-              alt="Our Mission"
-              className="rounded-2xl h-96 w-full object-cover shadow-lg"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 120 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            viewport={{ once: true }}
-          >
-            <ul className="space-y-4 text-[20px] text-gray-600">
-              <li className="flex items-start">
-                <span className="text-blue-600 text-lg mr-3 mt-1">♦</span>
-                <span className="leading-relaxed">
-                  <strong className="text-gray-800">Excellence in Financial Management:</strong> Delivering comprehensive accounting, auditing, and tax services with precision and integrity.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-blue-600 text-lg mr-3 mt-1">♦</span>
-                <span className="leading-relaxed">
-                  <strong className="text-gray-800">Strategic Business Growth:</strong> Empowering clients with advisory, tax audits, and governance solutions for sustainable growth.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-blue-600 text-lg mr-3 mt-1">♦</span>
-                <span className="leading-relaxed">
-                  <strong className="text-gray-800">Technology-Driven Solutions:</strong> Streamlining finances through digital payments, fintech, and automated operational audits.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-blue-600 text-lg mr-3 mt-1">♦</span>
-                <span className="leading-relaxed">
-                  <strong className="text-gray-800">Long-Term Partnerships:</strong> Building trusted relationships through due diligence, forensic audits, and wealth advisory.
-                </span>
-              </li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* 4. Strategic Solutions for Success Section */}
-      <motion.div
-        className="bg-gray-800 py-12 px-6 md:px-20"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        <motion.h2
-          className="text-[30px] font-bold text-white text-center mb-8"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Strategic Solutions for Success
-        </motion.h2>
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.2 } }
-          }}
-        >
-          {[
-            { label: "Smart Solutions", img: "/images/about2.jpeg" },
-            { label: "Financial Clarity", img: "/images/about3.jpeg" },
-            { label: "Risk Management", img: "/images/about4.jpeg" },
-            { label: "Growth Support", img: "/images/about5.jpeg" }
-          ].map((point, index) => (
-            <motion.div
-              key={index}
-              className="bg-blue-50 rounded-2xl shadow-xl flex-1 px-6 py-8 border-4 border-blue-900"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2">
-                {point.label}
-              </h3>
-              <img
-                src={point.img}
-                alt={point.label}
-                className="mt-3 rounded-lg shadow w-60 h-60 object-cover"
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.div>
-
-      {/* 5. Our Services Section */}
-      <motion.div
-        className="py-16 px-2 md:px-8 bg-gray-300"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-[30px] font-bold text-gray-800 text-center mb-12">
-          Our Services
-        </h2>
-        <div className="flex flex-col md:flex-row gap-5 justify-center items-stretch flex-wrap max-w-7xl mx-auto">
-          {services.map((service, i) => (
-            <motion.div
-              key={i}
-              className={`group ${service.color} rounded-2xl shadow-xl flex-1 px-4 py-5 border-4 border-blue-900 min-w-[210px] max-w-[210px] min-h-[160px] transition-all duration-300 ease-in-out cursor-pointer`}
-              initial={{ y: 40, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.15 + i * 0.03 }}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "flex-start"
-              }}
-            >
-              <h3 className="text-[15px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2 text-center transition-all duration-300 group-hover:text-white group-hover:border-b-8 group-hover:border-black uppercase">
-                {service.title}
-              </h3>
-              <ul className="space-y-2 text-[15px] text-gray-700 font-bold transition-all duration-300 group-hover:text-white">
-                {service.items.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="transition-all duration-300 group-hover:text-white"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <style jsx>{`
-                .group:hover {
-                  box-shadow: 0 6px 24px 0 #1e40af, 0 1.5px 3px 0 #000;
-                  background: linear-gradient(180deg, #2563eb 88%, #161618 100%);
-                  border-color: #161618;
-                }
-              `}</style>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-      {/* 6. Benefits of Choosing Us Section */}
-      <motion.div
-        className="bg-gray-900 py-16 px-6 md:px-20"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        <motion.h2
-          className="text-[25px] font-bold text-gray-100 text-left mb-16"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Benefits of Choosing Us
-        </motion.h2>
-        <div className="max-w-5xl mx-auto relative min-h-[400px] flex items-center justify-center">
-          <motion.div
-            className="bg-blue-900 text-white rounded-full w-40 h-40 flex items-center justify-center text-center font-bold relative z-10 shadow-xl"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <div>
-              <div className="text-[20px] font-bold">Vins</div>
-              <div className="text-[20px] font-bold">Corporate</div>
-            </div>
-          </motion.div>
-          {[
-            { label: "Expertise", desc: "Professional knowledge & skills", angle: 0 },
-            { label: "Reliability", desc: "Consistent service delivery", angle: 60 },
-            { label: "Accuracy", desc: "Precise financial reporting", angle: 120 },
-            { label: "Innovation", desc: "Modern technology solutions", angle: 180 },
-            { label: "Growth", desc: "Business expansion support", angle: 240 },
-            { label: "Trust", desc: "Long-term client relationships", angle: 300 }
-          ].map((item, index) => {
-            const radius = 220;
-            const x = Math.cos((item.angle - 90) * Math.PI / 180) * radius;
-            const y = Math.sin((item.angle - 90) * Math.PI / 180) * radius;
-            return (
-              <motion.div
-                key={index}
-                className="absolute bg-white border-4 border-blue-600 rounded-xl p-4 w-36 h-28 flex flex-col items-center justify-center text-center font-bold shadow-lg hover:shadow-xl transition-all cursor-pointer group"
-                style={{
-                  left: `calc(50% + ${x}px - 72px)`,
-                  top: `calc(50% + ${y}px - 56px)`
-                }}
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-              >
-                <div className="text-blue-900 font-bold text-[17px] mb-1">{item.label}</div>
-                <div className="text-gray-600 text-[17px] leading-tight">{item.desc}</div>
-              </motion.div>
-            );
-          })}
-          {[0, 60, 120, 180, 240, 300].map((angle, index) => {
-            const startRadius = 80;
-            const endRadius = 150;
-            const x1 = Math.cos((angle - 90) * Math.PI / 180) * startRadius;
-            const y1 = Math.sin((angle - 90) * Math.PI / 180) * startRadius;
-            const x2 = Math.cos((angle - 90) * Math.PI / 180) * endRadius;
-            const y2 = Math.sin((angle - 90) * Math.PI / 180) * endRadius;
-            return (
-              <motion.div
-                key={index}
-                className="absolute w-0.5 bg-blue-300 origin-bottom"
-                style={{
-                  left: `calc(50% + ${x1}px)`,
-                  top: `calc(50% + ${y1}px)`,
-                  height: `${endRadius - startRadius}px`,
-                  transform: `rotate(${angle}deg)`
-                }}
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                transition={{ duration: 0.8, delay: 0.8 + index * 0.05 }}
-              />
-            );
-          })}
-        </div>
-      </motion.div>
-
-      {/* 7. Key Indicators Section */}
-      <motion.div
-        className="bg-blue-900 py-6 px-6 md:px-20"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        <motion.h2
-          className="text-[30px] font-bold text-white text-center mb-6"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Key Indicators
-        </motion.h2>
-        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-4">
-          <motion.div
-            className="bg-blue-800 rounded-xl p-5 text-center shadow-lg"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h3 className="text-[20px] font-bold text-white mb-2">Obligation of Contribution</h3>
-            <div className="text-[20px] font-bold text-white mb-1">₹ 50.00 K</div>
-            
-          </motion.div>
-          <motion.div
-            className="bg-blue-800 rounded-xl p-5 text-center shadow-lg"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h3 className="text-[20px] font-bold text-white mb-2">Company Establishment</h3>
-            <div className="text-[20px] font-bold text-white mb-1">11 November 2020</div>
-          </motion.div>
-          <motion.div
-            className="bg-blue-800 rounded-xl p-5 text-center shadow-lg"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <h3 className="text-[20px] font-bold text-white mb-2">Last Filing with ROC</h3>
-            <div className="text-[20px] font-bold text-white mb-1">31 Mar 2024</div>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* 8. Why Connect With Us: Increased Size */}
-      <div className="bg-gray-800 py-12 px-6 md:px-24 flex items-center justify-center">
-        <div className="max-w-6xl w-full flex flex-col md:flex-row items-center gap-12 md:gap-20">
-          <div className="flex-1 flex justify-center">
-            <video
-              src="/videos/v2.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full max-w-[480px] h-[460px] rounded-2xl shadow-lg object-cover"
-            />
           </div>
-          <div className="flex-1 flex flex-col items-center md:items-start">
-            <h2 className="text-[30px] font-bold text-white mb-8 text-center md:text-left">
-              Why Connect With Us
-            </h2>
-            <div className="flex flex-col items-center" style={{ minHeight: 60, minWidth: 240, maxWidth: 450, width: "100%" }}>
-              <motion.div
-                key={sliderIndex}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.5 }}
-                className="text-[25px] md:text-[25px] font-bold text-white text-center"
-                style={{ minHeight: 40, height: 48, display: "flex", alignItems: "center", justifyContent: "center" }}
-              >
-                {motivationPoints[sliderIndex]}
-              </motion.div>
-              <div className="flex justify-center gap-2 mt-5">
-                {motivationPoints.map((_, i) => (
-                  <span
-                    key={i}
-                    className={`inline-block w-3 h-3 rounded-full transition-all duration-300 ${
-                      i === sliderIndex ? "bg-blue-700" : "bg-blue-200"
-                    }`}
-                  ></span>
-                ))}
-              </div>
+        </div>
+      </motion.div>
+     {/* 4. Strategic Solutions for Success Section */}
+<motion.div
+  className="py-12 px-6 md:px-20"
+  initial={{ opacity: 0, y: 100 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  viewport={{ once: true }}
+  style={{ backgroundColor: "#141414" }}  // Eclipse dark background
+>
+  <motion.h2
+    className="text-[30px] font-bold text-white text-center mb-8"
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+  >
+    Strategic Solutions for Success
+  </motion.h2>
+  <motion.div
+    className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    variants={{
+      hidden: {},
+      visible: { transition: { staggerChildren: 0.2 } }
+    }}
+  >
+    {[
+      { label: "Smart Solutions", img: "/images/about2.jpeg" },
+      { label: "Financial Clarity", img: "/images/about3.jpeg" },
+      { label: "Risk Management", img: "/images/about4.jpeg" },
+      { label: "Growth Support", img: "/images/about5.jpeg" }
+    ].map((point, index) => (
+      <motion.div
+        key={index}
+        className="bg-blue-50 rounded-2xl shadow-xl flex-1 px-6 py-8 border-4 border-blue-900"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <h3 className="text-[20px] font-bold mb-3 text-gray-800 border-b-4 border-black pb-2">
+          {point.label}
+        </h3>
+        <img
+          src={point.img}
+          alt={point.label}
+          className="mt-3 rounded-lg shadow w-60 h-60 object-cover"
+        />
+      </motion.div>
+    ))}
+  </motion.div>
+</motion.div>
+
+
+      {/* Why Choose Us */}
+      <WhyChooseUs />
+      
+
+      {/* Why Connect With Us */}
+      <div className="bg-gray-800 py-12 px-6 md:px-24 flex items-center justify-center gap-12">
+        <div className="flex-1 flex justify-center">
+          <video src="/videos/v2.mp4" autoPlay loop muted playsInline className="w-full max-w-[480px] h-[460px] rounded-2xl shadow-lg object-cover" />
+        </div>
+        <div className="flex-1 flex flex-col items-center md:items-start space-y-6">
+          <h2 className="text-[30px] font-bold text-white mb-4 text-center md:text-left">Why Connect With Us</h2>
+          <div className="flex flex-col items-center" style={{ minHeight: 60, minWidth: 240, maxWidth: 450, width: "100%" }}>
+            <motion.div
+              key={sliderIndex}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.5 }}
+              className="text-[25px] md:text-[25px] font-bold text-white text-center"
+              style={{ minHeight: 40, height: 48, display: "flex", alignItems: "center", justifyContent: "center" }}
+            >
+              {motivationPoints[sliderIndex]}
+            </motion.div>
+            <div className="flex justify-center gap-2 mt-5">
+              {motivationPoints.map((_, i) => (
+                <span key={i} className={`inline-block w-3 h-3 rounded-full ${i === sliderIndex ? "bg-blue-700" : "bg-blue-200"}`}></span>
+              ))}
             </div>
           </div>
         </div>
-      </div>  
+      </div>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-

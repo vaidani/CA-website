@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const heroImages = [
-  "/images/2.jpeg", "/images/k4.jpeg", "/images/4.jpeg", "/images/3.jpeg", "/images/6.jpeg"
+  "/images/2.jpeg", "/images/k4.jpeg", "/images/4.jpeg", "/images/3.jpeg", "/images/contact.jpeg"
 ];
 const heroCaptions = [
   "Where Professionalism Meets Progress",
